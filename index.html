@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Accounting System</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="new-transaction">New Transaction</button>
+                <button class="tab-btn" data-tab="transactions">Transactions</button>
+                <button class="tab-btn" data-tab="accounts">Accounts</button>
+                <button class="tab-btn" data-tab="general-journal">General Journal</button>
+                <button class="tab-btn" data-tab="general-ledger">General Ledger</button>
+                <button class="tab-btn" data-tab="balance-sheet">Balance Sheet</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- New Transaction Tab -->
+            <section id="new-transaction" class="tab-content active">
+                <h2>New Transaction</h2>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="date">Date (YYYY-MM-DD)</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="debit-account">Debit Account</label>
+                            <select id="debit-account" required>
+                                <option value="">Select Account</option>
+                                <option value="Cash">Cash [ASSET]</option>
+                                <option value="Accounts Receivable">Accounts Receivable [ASSET]</option>
+                                <option value="Inventory">Inventory [ASSET]</option>
+                                <option value="Prepaid Expenses">Prepaid Expenses [ASSET]</option>
+                                <option value="Equipment">Equipment [ASSET]</option>
+                                <option value="Accounts Payable">Accounts Payable [LIABILITY]</option>
+                                <option value="Notes Payable">Notes Payable [LIABILITY]</option>
+                                <option value="Owner's Capital">Owner's Capital [EQUITY]</option>
+                                <option value="Sales Revenue">Sales Revenue [INCOME]</option>
+                                <option value="Service Revenue">Service Revenue [INCOME]</option>
+                                <option value="Cost of Goods Sold">Cost of Goods Sold [EXPENSE]</option>
+                                <option value="Rent Expense">Rent Expense [EXPENSE]</option>
+                                <option value="Salaries Expense">Salaries Expense [EXPENSE]</option>
+                                <option value="Utilities Expense">Utilities Expense [EXPENSE]</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="credit-account">Credit Account</label>
+                            <select id="credit-account" required>
+                                <option value="">Select Account</option>
+                                <option value="Cash">Cash [ASSET]</option>
+                                <option value="Accounts Receivable">Accounts Receivable [ASSET]</option>
+                                <option value="Inventory">Inventory [ASSET]</option>
+                                <option value="Prepaid Expenses">Prepaid Expenses [ASSET]</option>
+                                <option value="Equipment">Equipment [ASSET]</option>
+                                <option value="Accounts Payable">Accounts Payable [LIABILITY]</option>
+                                <option value="Notes Payable">Notes Payable [LIABILITY]</option>
+                                <option value="Owner's Capital">Owner's Capital [EQUITY]</option>
+                                <option value="Sales Revenue">Sales Revenue [INCOME]</option>
+                                <option value="Service Revenue">Service Revenue [INCOME]</option>
+                                <option value="Cost of Goods Sold">Cost of Goods Sold [EXPENSE]</option>
+                                <option value="Rent Expense">Rent Expense [EXPENSE]</option>
+                                <option value="Salaries Expense">Salaries Expense [EXPENSE]</option>
+                                <option value="Utilities Expense">Utilities Expense [EXPENSE]</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount (₱)</label>
+                        <input type="number" id="amount" step="0.01" min="0" required>
+                    </div>
+                    <button type="submit" class="btn">Add Transaction</button>
+                </form>
+            </section>
+
+            <!-- Transactions Tab -->
+            <section id="transactions" class="tab-content">
+                <div class="section-header">
+                    <h2>Transactions</h2>
+                    <div class="search-container">
+                        <input type="text" id="search-transactions" placeholder="Search transactions...">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Debit Account</th>
+                                <th>Credit Account</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Transactions will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-transactions" class="no-data">
+                    <p>No transactions recorded yet. Add your first transaction in the "New Transaction" tab.</p>
+                </div>
+            </section>
+
+            <!-- Accounts Tab -->
+            <section id="accounts" class="tab-content">
+                <h2>Accounts</h2>
+                <div class="table-container">
+                    <table id="accounts-table">
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Type</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Accounts will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- General Journal Tab -->
+            <section id="general-journal" class="tab-content">
+                <h2>General Journal</h2>
+                <div class="table-container">
+                    <table id="journal-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Account</th>
+                                <th>Debit</th>
+                                <th>Credit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Journal entries will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-journal" class="no-data">
+                    <p>No journal entries yet. Add transactions to see journal entries.</p>
+                </div>
+            </section>
+
+            <!-- General Ledger Tab -->
+            <section id="general-ledger" class="tab-content">
+                <div class="section-header">
+                    <h2>General Ledger</h2>
+                    <div class="filter-container">
+                        <select id="ledger-account-filter">
+                            <option value="all">All Accounts</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Accounts Receivable">Accounts Receivable</option>
+                            <option value="Inventory">Inventory</option>
+                            <option value="Prepaid Expenses">Prepaid Expenses</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Accounts Payable">Accounts Payable</option>
+                            <option value="Notes Payable">Notes Payable</option>
+                            <option value="Owner's Capital">Owner's Capital</option>
+                            <option value="Sales Revenue">Sales Revenue</option>
+                            <option value="Service Revenue">Service Revenue</option>
+                            <option value="Cost of Goods Sold">Cost of Goods Sold</option>
+                            <option value="Rent Expense">Rent Expense</option>
+                            <option value="Salaries Expense">Salaries Expense</option>
+                            <option value="Utilities Expense">Utilities Expense</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Debit Account</th>
+                                <th>Credit Account</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Ledger entries will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-ledger" class="no-data">
+                    <p>No ledger entries yet. Add transactions to see ledger entries.</p>
+                </div>
+            </section>
+
+            <!-- Balance Sheet Tab -->
+            <section id="balance-sheet" class="tab-content">
+                <h2>Balance Sheet</h2>
+                <div class="balance-sheet-container">
+                    <div class="balance-section">
+                        <h3>Assets</h3>
+                        <table id="assets-table">
+                            <thead>
+                                <tr>
+                                    <th>Asset</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Assets will be populated by JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><strong>Total Assets</strong></td>
+                                    <td id="total-assets">₱0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    
+                    <div class="balance-section">
+                        <h3>Liabilities & Equity</h3>
+                        <table id="liabilities-equity-table">
+                            <thead>
+                                <tr>
+                                    <th>Liabilities & Equity</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Liabilities & Equity will be populated by JavaScript -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><strong>Total Liabilities & Equity</strong></td>
+                                    <td id="total-liabilities-equity">₱0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+                <div id="no-balance" class="no-data">
+                    <p>No balance sheet data available. Add transactions to generate a balance sheet.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Transaction Modal -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Transaction</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="edit-transaction-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group">
+                        <label for="edit-date">Date (YYYY-MM-DD)</label>
+                        <input type="date" id="edit-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-description">Description</label>
+                        <input type="text" id="edit-description" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-debit-account">Debit Account</label>
+                            <select id="edit-debit-account" required>
+                                <option value="">Select Account</option>
+                                <option value="Cash">Cash [ASSET]</option>
+                                <option value="Accounts Receivable">Accounts Receivable [ASSET]</option>
+                                <option value="Inventory">Inventory [ASSET]</option>
+                                <option value="Prepaid Expenses">Prepaid Expenses [ASSET]</option>
+                                <option value="Equipment">Equipment [ASSET]</option>
+                                <option value="Accounts Payable">Accounts Payable [LIABILITY]</option>
+                                <option value="Notes Payable">Notes Payable [LIABILITY]</option>
+                                <option value="Owner's Capital">Owner's Capital [EQUITY]</option>
+                                <option value="Sales Revenue">Sales Revenue [INCOME]</option>
+                                <option value="Service Revenue">Service Revenue [INCOME]</option>
+                                <option value="Cost of Goods Sold">Cost of Goods Sold [EXPENSE]</option>
+                                <option value="Rent Expense">Rent Expense [EXPENSE]</option>
+                                <option value="Salaries Expense">Salaries Expense [EXPENSE]</option>
+                                <option value="Utilities Expense">Utilities Expense [EXPENSE]</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-credit-account">Credit Account</label>
+                            <select id="edit-credit-account" required>
+                                <option value="">Select Account</option>
+                                <option value="Cash">Cash [ASSET]</option>
+                                <option value="Accounts Receivable">Accounts Receivable [ASSET]</option>
+                                <option value="Inventory">Inventory [ASSET]</option>
+                                <option value="Prepaid Expenses">Prepaid Expenses [ASSET]</option>
+                                <option value="Equipment">Equipment [ASSET]</option>
+                                <option value="Accounts Payable">Accounts Payable [LIABILITY]</option>
+                                <option value="Notes Payable">Notes Payable [LIABILITY]</option>
+                                <option value="Owner's Capital">Owner's Capital [EQUITY]</option>
+                                <option value="Sales Revenue">Sales Revenue [INCOME]</option>
+                                <option value="Service Revenue">Service Revenue [INCOME]</option>
+                                <option value="Cost of Goods Sold">Cost of Goods Sold [EXPENSE]</option>
+                                <option value="Rent Expense">Rent Expense [EXPENSE]</option>
+                                <option value="Salaries Expense">Salaries Expense [EXPENSE]</option>
+                                <option value="Utilities Expense">Utilities Expense [EXPENSE]</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-amount">Amount (₱)</label>
+                        <input type="number" id="edit-amount" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
